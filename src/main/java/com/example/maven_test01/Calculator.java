@@ -24,16 +24,8 @@ public class Calculator {
 
     // SonarQube Code Smell Demonstration
     public boolean isPositive(int number) {
-        if (number > 0) {
-            return true;
-        } else if (number < 0) {
-            return false;
-        } else if (number > 0) {
-            return true;
-        } else {
-            return false;
-        }
-    }
+    return number > 0;
+}
 
     public static void main(String[] args) {
 
