@@ -1,9 +1,10 @@
 
 pipeline {
     agent any
+
     tools {
-    maven 'maven3'
-}
+        maven 'maven3'
+    }
 
     stages {
         stage('SCM Synchronization') {
@@ -32,15 +33,25 @@ pipeline {
                 }
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube analysis...'
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar'
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo 'CI Pipeline and SonarQube analysis completed successfully!'
         }
         failure {
-            echo 'CI Pipeline failed. Check the console output.'
+            echo 'Pipeline failed. Check the console output.'
         }
     }
 }
+
 // Testing GitHub webhook integration
