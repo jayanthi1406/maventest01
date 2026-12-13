@@ -1,4 +1,6 @@
+
 package com.example.maven_test01;
+
 public class Calculator {
 
     public int add(int a, int b) {
@@ -18,6 +20,19 @@ public class Calculator {
             throw new ArithmeticException("Cannot divide by zero");
         }
         return a / b;
+    }
+
+    // SonarQube Code Smell Demonstration
+    public boolean isPositive(int number) {
+        if (number > 0) {
+            return true;
+        } else if (number < 0) {
+            return false;
+        } else if (number > 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public static void main(String[] args) {
