@@ -30,6 +30,7 @@ public class Calculator {
     public static void main(String[] args) {
 
         Calculator c = new Calculator();
+        int unusedValue = 100;
 
         System.out.println("Addition: " + c.add(10, 5));
         System.out.println("Subtraction: " + c.subtract(10, 5));
